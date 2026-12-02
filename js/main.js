@@ -73,6 +73,10 @@ if (rentalRequestForm) {
     const parsePrice = (value) => Number(value.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
     const parsePackageSize = (value) => Number(value.replace(/\D/g, "")) || 1;
     const getOrderRules = (id) => {
+        if (id === "GLA-0007") {
+            return { minimumQuantity: 16, quantityStep: 1 };
+        }
+
         if (id.startsWith("BES-")) {
             return { minimumQuantity: 20, quantityStep: 5 };
         }
@@ -91,7 +95,7 @@ if (rentalRequestForm) {
             return 0;
         }
 
-        if (!minimum || step <= 1) {
+        if (!minimum) {
             return quantity;
         }
 
@@ -220,7 +224,7 @@ if (rentalRequestForm) {
                 Stückzahl
                 <input type="number" min="0" step="${product.quantityStep || 1}" value="0" inputmode="numeric" data-product-quantity>
             </label>
-            ${product.minimumQuantity ? `<span class="product-request-hint" data-minimum-hint hidden>Mind. ${product.minimumQuantity} Stk., danach ${product.quantityStep}er-Schritte</span>` : ""}
+            ${product.minimumQuantity ? `<span class="product-request-hint" data-minimum-hint hidden>Mind. ${product.minimumQuantity} Stk.${product.quantityStep > 1 ? `, danach ${product.quantityStep}er-Schritte` : ""}</span>` : ""}
             <button type="button" data-add-product>Hinzufügen</button>
         `;
         if (beforeElement) {
